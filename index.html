@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої лабораторні роботи - Frontend розробка</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style> 
+        :root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    --bs-font-weight-bold: 500;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a2a6c, #2a3a7c, #3a4a8c);
+    min-height: 100vh;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-header {
+    background: var(--primary-gradient);
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.custom-header h1{
+    font-size: 2.5rem;
+}
+.fw-bold {
+    font-weight: 500 !important;
+}
+.container-fluid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.custom-footer {
+    background: var(--primary-gradient);
+    border-radius: 30px 30px 0 0;
+    margin-top: auto;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+.lab-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+}
+
+.lab-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.lab-card[data-lab="7"] {
+    border-bottom: 4px solid #667eea;
+}
+
+.lab-card[data-lab="8"] {
+    border-bottom: 4px solid #4facfe;
+}
+
+.lab-card[data-lab="9"] {
+    border-bottom: 4px solid #43e97b;
+}
+
+.lab-card[data-lab="10"] {
+    border-bottom: 4px solid #fa709a;
+}
+
+.lab-icon {
+    font-size: 3.5em;
+    transition: transform 0.3s ease;
+}
+
+.lab-card:hover .lab-icon {
+    transform: scale(1.2);
+}
+
+.lab-theme {
+    color: #6c757d;
+    font-weight: 500;
+    font-size: 0.9em;
+    margin-bottom: 0;
+}
+
+.lab-btn {
+    background: var(--primary-gradient);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.lab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.modal-icon {
+    font-size: 4em;
+}
+
+.student-info {
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 15px;
+    display: inline-block;
+    margin-top: 7px;
+    margin-bottom: 5px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lab-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.lab-card:nth-child(1) { animation-delay: 0.1s; }
+.lab-card:nth-child(2) { animation-delay: 0.2s; }
+.lab-card:nth-child(3) { animation-delay: 0.3s; }
+.lab-card:nth-child(4) { animation-delay: 0.4s; }
+
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .lab-icon {
+        font-size: 2.5em;
+    }
+    
+    .student-info {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding: 0 10px;
+    }
+    
+    .custom-header {
+        border-radius: 0 0 20px 20px;
+    }
+    
+    .custom-footer {
+        border-radius: 20px 20px 0 0;
+    }
+    
+    .lab-card {
+        margin-bottom: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <header class="row py-2.5 mb-4 custom-header">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold text-white mb-3">🎓 Мої лабораторні роботи</h1>
+                <p class="lead text-white">Frontend розробка - Інженерія програмного забезпечення</p>
+                <div class="student-info">
+                    <p class="text-white mb-1">Сергій Баранов</p>
+                    <p class="text-white">Чорноморський національний університет імені Петра Могили</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="row justify-content-center">
+            <div class="col-12 col-lg-10 col-xl-8">
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card lab-card h-100" data-lab="7">
+                            <div class="card-body text-center">
+                                <div class="lab-icon mb-3">🎱</div>
+                                <h5 class="card-title">Лабораторна №7</h5>
+                                <p class="card-text">JavaScript. Динамічна вебсторінка</p>
+                                <p class="lab-theme">"Магічна куля"</p>
+                            </div>
+                            <div class="card-footer text-center">
+                                <a href="https://komzyyy.github.io/" class="btn btn-primary lab-btn" target="_blank">
+                                    Перейти до гри
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card lab-card h-100" data-lab="8">
+                            <div class="card-body text-center">
+                                <div class="lab-icon mb-3">🔢</div>
+                                <h5 class="card-title">Лабораторна №8</h5>
+                                <p class="card-text">JavaScript. Розробка простої гри</p>
+                                <p class="lab-theme">"В кого більше число"</p>
+                            </div>
+                            <div class="card-footer text-center">
+                                <a href="https://komzyyy.github.io/biggest-number/" class="btn btn-primary lab-btn" target="_blank">
+                                    Перейти до гри
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card lab-card h-100" data-lab="9">
+                            <div class="card-body text-center">
+                                <div class="lab-icon mb-3">♠️</div>
+                                <h5 class="card-title">Лабораторна №9</h5>
+                                <p class="card-text">JavaScript. Маніпулювання стилями CSS</p>
+                                <p class="lab-theme">"Гра 21 (Blackjack)"</p>
+                            </div>
+                            <div class="card-footer text-center">
+                                <a href="https://komzyyy.github.io/Blackjack/" class="btn btn-primary lab-btn" target="_blank">
+                                    Перейти до гри
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card lab-card h-100" data-lab="10">
+                            <div class="card-body text-center">
+                                <div class="lab-icon mb-3">🎰</div>
+                                <h5 class="card-title">Лабораторна №10</h5>
+                                <p class="card-text">JavaScript. JS+CSS3</p>
+                                <p class="lab-theme">"Однорукий бандит"</p>
+                            </div>
+                            <div class="card-footer text-center">
+                                <a href="https://komzyyy.github.io/one_hand_bandit/" class="btn btn-primary lab-btn" target="_blank">
+                                    Перейти до гри
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+        <footer class="row mt-5 py-3 custom-footer">
+            <div class="col-12 text-center">
+                <p class="text-white mb-2">&copy; 2025 Сергій Баранов. Всі права захищені.</p>
+                <p class="text-white">Факультет комп'ютерних наук | Кафедра інженерії програмного забезпечення</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal fade" id="labModal" tabindex="-1" aria-labelledby="labModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="labModalLabel">Інформація про лабораторну роботу</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="modalIcon" class="modal-icon mb-3"></div>
+                    <h4 id="modalTitle" class="mb-3"></h4>
+                    <p id="modalDescription" class="mb-3"></p>
+                    <p id="modalTech" class="text-muted"></p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="#" id="modalLink" class="btn btn-primary" target="_blank">Перейти до проекту</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрити</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const labData = {
+    7: {
+        icon: '🎱',
+        title: 'Лабораторна робота №7',
+        description: 'Динамічна вебсторінка "Магічна куля". Реалізовано генерацію випадкових відповідей, анімації та валідацію введення.',
+        technologies: 'HTML5, CSS, JavaScript',
+        link: 'https://komzyyy.github.io/'
+    },
+    8: {
+        icon: '🔢',
+        title: 'Лабораторна робота №8',
+        description: 'Гра "В кого більше число". Користувач проти комп\'ютера з підрахунком балів до 3 перемог.',
+        technologies: 'HTML5, CSS, JavaScript',
+        link: 'https://komzyyy.github.io/biggest-number/'
+    },
+    9: {
+        icon: '♠️',
+        title: 'Лабораторна робота №9',
+        description: 'Гра "21" (Blackjack) з маніпулюванням CSS стилями. Реалізовано логіку гри та візуальні ефекти.',
+        technologies: 'HTML5, CSS3, JavaScript, CSS анімації',
+        link: 'https://komzyyy.github.io/Blackjack/'
+    },
+    10: {
+        icon: '🎰',
+        title: 'Лабораторна робота №10',
+        description: 'Гра "Однорукий бандит" з використанням CSS3. Символи не повторюються по вертикалі.',
+        technologies: 'HTML5, CSS3, JavaScript',
+        link: 'https://komzyyy.github.io/one_hand_bandit/'
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    const labCards = document.querySelectorAll('.lab-card');
+    const modal = new bootstrap.Modal(document.getElementById('labModal'));
+    
+    labCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (!e.target.closest('.lab-btn')) {
+                const labNumber = this.getAttribute('data-lab');
+                const data = labData[labNumber];
+                
+                document.getElementById('modalIcon').textContent = data.icon;
+                document.getElementById('modalTitle').textContent = data.title;
+                document.getElementById('modalDescription').textContent = data.description;
+                document.getElementById('modalTech').textContent = `Технології: ${data.technologies}`;
+                document.getElementById('modalLink').href = data.link;
+                
+                modal.show();
+            }
+        });
+    });
+
+    labCards.forEach(card => {
+        card.style.cursor = 'pointer';
+    });
+
+    const links = document.querySelectorAll('a[target="_blank"]');
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            if (!this.href || this.href === '#') {
+                e.preventDefault();
+                alert('Посилання тимчасово недоступне');
+            }
+        });
+    });
+});
+
+function validateLinks() {
+    const links = document.querySelectorAll('a[href^="http"]');
+    links.forEach(link => {
+        link.setAttribute('rel', 'noopener noreferrer');
+    });
+}
+
+document.addEventListener('DOMContentLoaded', validateLinks);
+    </script>
+</body>
+</html>
